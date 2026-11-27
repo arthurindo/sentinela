@@ -51,6 +51,7 @@
   <body>
 
   <div class="container">
+    <img src="./image/logo.png" id="logo" alt="Logo do Hospital Pro">
     <!--cabecalho com botao tv-->
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom:20px;">
 
@@ -81,6 +82,17 @@
 
     <select id="medicacao">
       <option value="">Selecione a medicação</option>
+      <option value="Dipirona">Dipirona</option>
+      <option value="Paracetamol">Paracetamol</option>
+      <option value="Ibuprofeno">Ibuprofeno</option>
+      <option value="Amoxicilina">Amoxicilina</option>
+      <option value="Azitromicina">Azitromicina</option>
+      <option value="Loratadina">Loratadina</option>
+      <option value="Omeprazol">Omeprazol</option>
+      <option value="Buscopan">Buscopan</option>
+      <option value="Dramin">Dramin</option>
+      <option value="Soro fisiológico">Soro fisiológico</option>
+
     </select>
 
     <textarea id="obs" placeholder="Observações"></textarea>
@@ -89,6 +101,22 @@
 
   </div>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
   <script>
 
   let triagensCarregadas = [];
@@ -141,25 +169,32 @@
     }
   }
 
-  function carregarMedicacoes() {
+ function carregarMedicacoes() {
     fetch("/lista-medicacoes")
-      .then(r => r.json())
-      .then(data => {
-        const select = document.getElementById("medicacao");
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Erro ao buscar medicações");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const select = document.getElementById("medicacao");
 
-        select.innerHTML = `
-          <option value="">Selecione a medicação</option>
-        `;
+            select.innerHTML = `
+                <option value="">Selecione a medicação</option>
+            `;
 
-        data.forEach(med => {
-          const option = document.createElement("option");
-          option.value = med;
-          option.textContent = med;
-          select.appendChild(option);
+            data.forEach(med => {
+                const option = document.createElement("option");
+                option.value = med;
+                option.textContent = med;
+                select.appendChild(option);
+            });
+        })
+        .catch(error => {
+            console.error("Erro ao carregar medicações:", error);
         });
-      });
-  }
-
+}
   function salvar() {
     const paciente = document.getElementById("paciente").value;
     const diagnostico = document.getElementById("diagnostico").value;

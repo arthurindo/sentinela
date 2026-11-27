@@ -22,6 +22,8 @@ function readDB() {
     };
   }
 
+  ;
+
   return JSON.parse(fs.readFileSync(DB_FILE));
 }
 
@@ -145,9 +147,38 @@ app.get("/medicacoes", (req, res) => {
   res.json(db.consultas);
 });
 
+// LISTA DE MEDICAÇÕES
+app.get("/lista-medicacoes", (req, res) => {
+    res.json([
+        "Dipirona",
+        "Paracetamol",
+        "Ibuprofeno",
+        "Amoxicilina",
+        "Azitromicina",
+        "Loratadina",
+        "Omeprazol",
+        "Buscopan",
+        "Dramin",
+        "Soro fisiológico"
+    ]);
+});
+
+
+
 // START DO SERVIDOR
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Servidor rodando na porta ${PORT}`);
+});
+
+app.get("/medicacoes", (req, res) => {
+  const db = readDB();
+
+  res.json(db.consultas.map(c => ({
+    paciente: c.paciente,
+    medicacao: c.medicacao,
+    diagnostico: c.diagnostico,
+    data: c.createdAt
+  })));
 });

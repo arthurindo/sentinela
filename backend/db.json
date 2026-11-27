@@ -14,6 +14,31 @@
       "usuario": "atendimento",
       "senha": "123",
       "tipo": "atendimento"
+    },
+    {
+      "usuario": "admin",
+      "senha": "123",
+      "tipo": "admin"
+    },
+    {
+      "usuario": "almoxarifado",
+      "senha": "123",
+      "tipo":"almoxarifado"
+      
+    },
+    {
+      "id": 1793803828005,
+      "nome": "paulao",
+      "usuario": "paulao",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "id": 1793805930415,
+      "nome": "arthur",
+      "usuario": "arthur",
+      "senha": "123",
+      "tipo": "atendimento"
     }
   ],
   "pacientes": [
@@ -22,7 +47,7 @@
       "nome": "",
       "cpf": "",
       "tipo": "Particular",
-      "status": "triagem",
+      "status": "aguardando_medico",
       "createdAt": "2026-04-22T11:35:28.699Z"
     },
     {
@@ -30,7 +55,7 @@
       "nome": "jesus",
       "cpf": "0000000000000",
       "tipo": "Particular",
-      "status": "triagem",
+      "status": "aguardando_medico",
       "createdAt": "2026-04-22T13:51:28.237Z"
     },
     {
@@ -90,28 +115,42 @@
       "createdAt": "2026-05-15T11:16:21.579Z"
     },
     {
-      "id": 1786022087206,
-      "nome": "arhur",
-      "cpf": "133213123123",
+      "id": 1786717914523,
+      "nome": "arthur",
+      "cpf": "123123123123123",
       "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-08-06T13:14:47.206Z"
+      "status": "aguardando_medico",
+      "createdAt": "2026-08-14T14:31:54.523Z"
     },
     {
-      "id": 1786028405333,
-      "nome": "yuri guslavo",
-      "cpf": "6767676767.42",
-      "tipo": "Convênio",
+      "id": 1793804418277,
+      "nome": "Arthur f",
+      "cpf": "1231231241241",
+      "dataNascimento": "",
+      "telefone": "",
+      "motivo": "",
       "status": "triagem",
-      "createdAt": "2026-08-06T15:00:05.333Z"
+      "criadoEm": "2026-11-04T15:00:18.277Z"
     },
     {
-      "id": 1786028980284,
-      "nome": "ubiratan",
-      "cpf": "42424242424",
-      "tipo": "Particular",
+      "id": 1793804427574,
+      "nome": "Arthur f",
+      "cpf": "1231231241241",
+      "dataNascimento": "",
+      "telefone": "",
+      "motivo": "",
       "status": "triagem",
-      "createdAt": "2026-08-06T15:09:40.284Z"
+      "criadoEm": "2026-11-04T15:00:27.574Z"
+    },
+    {
+      "id": 1793804463629,
+      "nome": "Arthur f",
+      "cpf": "1231231241241",
+      "dataNascimento": "",
+      "telefone": "",
+      "motivo": "",
+      "status": "triagem",
+      "criadoEm": "2026-11-04T15:01:03.629Z"
     }
   ],
   "triagens": [
@@ -271,70 +310,106 @@
       "createdAt": "2026-06-02T13:06:29.261Z"
     },
     {
-      "id": 1786022113990,
+      "id": 1786630280403,
       "nome": "arthur",
       "sintoma": "dor_leve",
+      "temperatura": 33,
+      "alergia": "dipirona",
+      "observacao": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "createdAt": "2026-08-13T14:11:20.403Z"
+    },
+    {
+      "id": 1786630313170,
+      "nome": "arthur",
+      "sintoma": "dor_leve",
+      "temperatura": 33,
+      "alergia": "dipirona",
+      "observacao": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "createdAt": "2026-08-13T14:11:53.170Z"
+    },
+    {
+      "id": 1786630326241,
+      "nome": "arthur",
+      "sintoma": "vomito",
+      "temperatura": 33,
+      "alergia": "dipirona",
+      "observacao": "",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "createdAt": "2026-08-13T14:12:06.241Z"
+    },
+    {
+      "id": 1786630977308,
+      "nome": "arthur",
+      "sintoma": "",
+      "temperatura": 22,
+      "alergia": "cu",
+      "observacao": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "createdAt": "2026-08-13T14:22:57.308Z"
+    },
+    {
+      "id": 1786717946611,
+      "nome": "arthur",
+      "sintoma": "",
+      "temperatura": 34,
+      "alergia": "dipirona",
+      "observacao": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "createdAt": "2026-08-14T14:32:26.611Z"
+    },
+    {
+      "id": 1787234708191,
+      "nome": "qdasda",
+      "sintoma": "resfriado",
       "temperatura": 12,
       "alergia": "",
       "observacao": "",
       "risco": "verde",
       "status": "aguardando_medico",
-      "createdAt": "2026-08-06T13:15:13.990Z"
+      "createdAt": "2026-08-20T14:05:08.191Z"
     },
     {
-      "id": 1786023111722,
+      "id": 1792674348439,
+      "pacienteId": "1776857728699",
       "nome": "arthur",
-      "sintoma": "dor_leve",
-      "temperatura": 32,
-      "alergia": "",
-      "observacao": "",
-      "risco": "verde",
+      "cpf": "21312312321",
+      "temperatura": "33",
+      "pressao": "123",
+      "sintomas": "",
+      "prioridade": "Baixa",
       "status": "aguardando_medico",
-      "createdAt": "2026-08-06T13:31:51.722Z"
+      "criadoEm": "2026-10-22T13:05:48.439Z"
     },
     {
-      "id": 1786023118513,
+      "id": 1792674680103,
+      "pacienteId": "1786717914523",
       "nome": "arthur",
-      "sintoma": "coriza",
-      "temperatura": 32,
-      "alergia": "",
-      "observacao": "",
-      "risco": "verde",
+      "cpf": "123123123123123",
+      "temperatura": "",
+      "pressao": "",
+      "sintomas": "",
+      "prioridade": "Normal",
       "status": "aguardando_medico",
-      "createdAt": "2026-08-06T13:31:58.513Z"
+      "criadoEm": "2026-10-22T13:11:20.103Z"
     },
     {
-      "id": 1786028641685,
-      "nome": "marcus piqueno",
-      "sintoma": "diarreia",
-      "temperatura": 67,
-      "alergia": "MULHER, DESODORANTE, CRUSH, PAO E CREMOGEMA",
-      "observacao": "Paciente apresenta riscos de hemorroidas e problemas com mulheres",
-      "risco": "vermelho",
+      "id": 1793804376279,
+      "pacienteId": "1776865888237",
+      "nome": "jesus",
+      "cpf": "0000000000000",
+      "temperatura": "",
+      "pressao": "",
+      "sintomas": "",
+      "prioridade": "Normal",
       "status": "aguardando_medico",
-      "createdAt": "2026-08-06T15:04:01.685Z"
-    },
-    {
-      "id": 1786028881790,
-      "nome": "marcus piqueno",
-      "sintoma": "diarreia",
-      "temperatura": 67,
-      "alergia": "MULHER, a leite de mulheres CRUSH, PAO E CREMOGEMA",
-      "observacao": "Paciente apresenta riscos de hemorroidas e problemas com mulheres",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-06T15:08:01.790Z"
-    },
-    {
-      "id": 1786029014781,
-      "nome": "ubiratan",
-      "sintoma": "diarreia",
-      "temperatura": 35,
-      "alergia": "mulheres",
-      "observacao": "esta passando mal a dias",
-      "risco": "amarelo",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-06T15:10:14.781Z"
+      "criadoEm": "2026-11-04T14:59:36.279Z"
     }
   ],
   "consultas": [
@@ -474,5 +549,73 @@
       "obs": "rththr",
       "createdAt": "2026-06-09T14:43:30.683Z"
     }
-  ]
+  ],
+  "medicacoes": [],
+  "tv": {
+    "chamada": {
+      "id": 1794571568796,
+      "paciente": "kinder ovo",
+      "localTipo": "CONSULTÓRIO",
+      "localNumero": "01",
+      "data": "2026-11-13T12:06:08.796Z"
+    },
+    "historico": [
+      {
+        "id": 1794571568796,
+        "paciente": "kinder ovo",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "01",
+        "data": "2026-11-13T12:06:08.796Z"
+      },
+      {
+        "id": 1793805965110,
+        "paciente": "enzo",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "01",
+        "data": "2026-11-04T15:26:05.110Z"
+      },
+      {
+        "id": 1793804382158,
+        "paciente": "kinder ovo",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "01",
+        "data": "2026-11-04T14:59:42.158Z"
+      },
+      {
+        "id": 1793803922812,
+        "paciente": "jesus",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "01",
+        "data": "2026-11-04T14:52:02.812Z"
+      },
+      {
+        "id": 1793803424661,
+        "paciente": "jesus",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "01",
+        "data": "2026-11-04T14:43:44.661Z"
+      },
+      {
+        "id": 1792678726832,
+        "paciente": "enzo",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "01",
+        "data": "2026-10-22T14:18:46.833Z"
+      },
+      {
+        "id": 1792677083310,
+        "paciente": "enzo",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "02",
+        "data": "2026-10-22T13:51:23.310Z"
+      },
+      {
+        "id": 1792677015544,
+        "paciente": "jesus",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "01",
+        "data": "2026-10-22T13:50:15.544Z"
+      }
+    ]
+  }
 }
