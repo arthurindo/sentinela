@@ -4,181 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Triagem de Pacientes</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 24px;
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      color: #172033;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    header img {
-      width: 100px;
-      height: 100px;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 12px;
-      padding: 6px;
-    }
-
-    h1 {
-      color: #0f766e;
-      margin-bottom: 5px;
-    }
-
-    h2 {
-      margin-top: 0;
-    }
-
-    .painel {
-      background: white;
-      padding: 22px;
-      border-radius: 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 18px #0f172a0d;
-    }
-
-    .campos {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
-    }
-
-    .campo {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .completo {
-      grid-column: 1 / -1;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font: inherit;
-    }
-
-    textarea {
-      min-height: 80px;
-      resize: vertical;
-    }
-
-
-
-    button, .link {
-      display: inline-block;
-      padding: 11px 14px;
-      border: none;
-      border-radius: 8px;
-      font: inherit;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .verde {
-      background: #0f766e;
-      color: white;
-    }
-
-    .laranja {
-      background: #ea580c;
-      color: white;
-    }
-
-    .cinza {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-
-    .acoes {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tabela-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      min-width: 700px;
-      border-collapse: collapse;
-    }
-
-    th, td {
-      padding: 13px 10px;
-      text-align: left;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    th {
-      background: #f8fafc;
-    }
-
-    .mensagem {
-      white-space: pre-wrap;
-      font-weight: bold;
-    }
-
-    .vazio {
-      text-align: center;
-      color: #64748b;
-      padding: 20px;
-    }
-
-    @media (max-width: 650px) {
-      body {
-        padding: 12px;
-      }
-
-      .painel {
-        padding: 15px;
-      }
-
-      .campos {
-        grid-template-columns: 1fr;
-      }
-
-      .completo {
-        grid-column: auto;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/screens.css">
+  <link rel="stylesheet" href="./css/triagem.css">
 </head>
 
-<body>
+<body class="app-page triagem-page">
   <main class="container">
 
     <header>
@@ -189,7 +20,7 @@
       </div>
 
       <div class="acoes">
-        <a class="link cinza" href="/index.html">Voltar</a>
+        <a class="link cinza" href="/index.html">← Voltar ao início</a>
         <a class="link verde" href="/tv.html" target="_blank">Abrir TV</a>
       </div>
     </header>

@@ -1,23 +1,35 @@
 <!DOCTYPE html>
-<html>
-<head><link rel="stylesheet" href="./css/style.css"></head>
-<body>
-<div class="container">
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento - Hospital Pro</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/screens.css">
+</head>
+<body class="app-page">
+<main class="container screen-card">
+<a class="screen-back" href="index.html">← Voltar ao início</a>
 <img src="./image/logo.png" id="logo" alt="Logo do Hospital Pro">
-<h2>Atendimento</h2>
+<span class="eyebrow">Recepção</span>
+<h2>Cadastro de pacientes</h2>
 
+<label for="nome">Nome completo</label>
 <input id="nome" placeholder="Nome">
+<label for="cpf">CPF</label>
 <input id="cpf" placeholder="CPF">
 
+<label for="tipo">Tipo de atendimento</label>
 <select id="tipo">
-  <option>Convenio</option>
+  <option>Convênio</option>
   <option>Particular</option>
 </select>
 
+<label for="foto">Documento ou foto</label>
 <input type="file" id="foto">
 
-<button onclick="cadastrar()">Cadastrar</button>
-</div>
+<button onclick="cadastrar()">Cadastrar paciente</button>
+</main>
 
 <script>
 function cadastrar(){

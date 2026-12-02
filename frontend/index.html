@@ -1,16 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-<link rel="stylesheet" href="./css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Pro - Login</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/screens.css">
 </head>
-<body>
-<div class="container">
+<body class="login-page">
+<main class="container login-card">
+  <span class="login-eyebrow">Acesso ao sistema</span>
   <img src="./image/logo.png" id="logo" alt="Logo do Hospital Pro">
-  <h2>🏥 Sistema Hospitalar</h2>
-  <input id="usuario" placeholder="Usuário">
-  <input id="senha" type="password" placeholder="Senha">
-  <button onclick="login()">Entrar</button>
-</div>
+  <h2>Sistema Hospitalar</h2>
+  <label for="usuario">Usuário</label>
+  <input id="usuario" placeholder="Digite seu usuário" autocomplete="username">
+  <label for="senha">Senha</label>
+  <input id="senha" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+  <button onclick="login()">Entrar no sistema</button>
+</main>
 
 <script>
 function login() {

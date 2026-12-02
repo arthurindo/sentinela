@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel de Chamadas - Hospital</title>
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/screens.css">
 
 <style>
 * {
@@ -20,6 +22,7 @@ body {
 }
 
 header {
+  position: relative;
   padding: 25px;
   text-align: center;
   background: #0f1d33;
@@ -151,6 +154,24 @@ main {
   background: #4ade80;
 }
 
+.tv-home-link {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  padding: 9px 13px;
+  border: 1px solid #40536d;
+  border-radius: 9px;
+  background: #172940;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.tv-home-link:hover {
+  background: #223b59;
+}
+
 @media (max-width: 800px) {
   main {
     grid-template-columns: 1fr;
@@ -159,12 +180,19 @@ main {
   .current {
     min-height: 300px;
   }
+
+  .tv-home-link {
+    position: static;
+    display: inline-flex;
+    margin-bottom: 14px;
+  }
 }
 </style>
 </head>
 
-<body>
+<body class="tv-page">
 <header>
+  <a class="tv-home-link" href="index.html">← Voltar ao início</a>
   <img src="./image/logo.png" id="logo" alt="Logo do Hospital Pro">
   <h1>🏥 Painel de Chamadas</h1>
   <p>Acompanhe sua chamada para atendimento</p>

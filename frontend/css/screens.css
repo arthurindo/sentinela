@@ -1,0 +1,210 @@
+.login-page {
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(20, 184, 166, 0.16), transparent 20rem),
+    linear-gradient(145deg, #eff6f5 0%, #f7fafc 55%, #edf3f7 100%);
+}
+
+.login-card {
+  width: min(420px, 100%);
+  margin: 0;
+  padding: 38px;
+  text-align: left;
+}
+
+.login-card > img {
+  width: 120px !important;
+  max-height: 95px;
+  margin: 8px auto 12px !important;
+}
+
+.login-eyebrow,
+.eyebrow {
+  display: block;
+  color: var(--cor-primaria);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.login-card h2 {
+  margin: 4px 0 24px;
+  text-align: center;
+}
+
+.login-card label,
+.screen-card label {
+  display: block;
+  margin: 12px 0 -7px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.login-card button {
+  margin-top: 18px;
+}
+
+.app-page {
+  padding: 24px 16px 48px;
+  background:
+    radial-gradient(circle at 10% 5%, rgba(20, 184, 166, 0.11), transparent 24rem),
+    #f1f5f9;
+}
+
+.screen-card {
+  position: relative;
+  width: min(680px, 100%);
+  margin: 24px auto;
+  padding-top: 28px;
+}
+
+.screen-wide {
+  width: min(900px, 100%);
+}
+
+.screen-card > img {
+  width: 110px !important;
+  max-height: 88px;
+  margin: 4px auto 12px !important;
+}
+
+.screen-card h2 {
+  margin: 3px 0 20px;
+}
+
+.screen-back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.screen-back:hover {
+  color: var(--cor-primaria);
+}
+
+.screen-card input,
+.screen-card select,
+.screen-card textarea {
+  background: #fbfdfe;
+}
+
+.screen-card button {
+  margin-top: 18px;
+}
+
+.screen-card .card {
+  border-left-width: 5px;
+}
+
+.triagem-page {
+  max-width: none;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 10% 5%, rgba(20, 184, 166, 0.10), transparent 28rem),
+    #f1f5f9;
+}
+
+.triagem-page .container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.triagem-page .painel {
+  border: 1px solid rgba(203, 213, 225, 0.82);
+  border-radius: 18px;
+  box-shadow: 0 16px 42px rgba(15, 41, 63, 0.08);
+}
+
+.triagem-page header {
+  padding: 16px 18px;
+  border: 1px solid rgba(203, 213, 225, 0.82);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 30px rgba(15, 41, 63, 0.06);
+}
+
+.triagem-page header img {
+  width: 82px;
+  height: 82px;
+}
+
+.triagem-page th {
+  color: #475569;
+}
+
+.medico-page .container {
+  width: min(1100px, 100%);
+}
+
+.medico-page .consutorio-input {
+  border: 1px solid #dbe4ec;
+  border-radius: 12px;
+  background: #f7fbfb;
+}
+
+.medico-page .consutorio-input input {
+  border-radius: 8px;
+}
+
+.medico-page #triagens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.medico-page #triagens .card {
+  margin: 0;
+}
+
+.tv-page {
+  background:
+    radial-gradient(circle at 50% 0, rgba(30, 116, 146, 0.18), transparent 32rem),
+    #08111f;
+}
+
+.tv-page header,
+.tv-page .panel {
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 700px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .app-page,
+  .triagem-page {
+    padding: 12px 10px 32px;
+  }
+
+  .screen-card {
+    margin: 12px auto;
+    padding: 22px 18px;
+  }
+
+  .triagem-page header {
+    align-items: flex-start;
+  }
+
+  .triagem-page header img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .medico-page #triagens {
+    grid-template-columns: 1fr;
+  }
+}

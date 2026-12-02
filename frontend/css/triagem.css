@@ -1,0 +1,294 @@
+.triagem-page {
+  min-height: 100vh;
+  padding: 28px 20px 56px;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(20, 184, 166, 0.12), transparent 28rem),
+    radial-gradient(circle at 92% 18%, rgba(14, 116, 144, 0.08), transparent 24rem),
+    linear-gradient(145deg, #f3f7fa 0%, #eef4f7 100%);
+}
+
+.triagem-page .container {
+  width: min(1120px, 100%);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.triagem-page header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 34px rgba(15, 41, 63, 0.07);
+  backdrop-filter: blur(10px);
+}
+
+.triagem-page header img {
+  width: 76px;
+  height: 76px;
+  margin: 0;
+  padding: 4px;
+  border-radius: 12px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.triagem-page header h1 {
+  margin: 0 0 3px;
+  color: #163b53;
+  font-size: clamp(23px, 3vw, 32px);
+  letter-spacing: -0.03em;
+}
+
+.triagem-page header p {
+  margin: 0;
+  color: var(--cor-suave);
+}
+
+.triagem-page .painel {
+  margin-bottom: 18px;
+  padding: 24px;
+  border: 1px solid rgba(203, 213, 225, 0.82);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgba(15, 41, 63, 0.07);
+}
+
+.triagem-page .painel h2 {
+  margin: 0 0 16px;
+  color: #163b53;
+  font-size: 20px;
+  text-align: left;
+}
+
+.triagem-page .mensagem {
+  min-height: 20px;
+  margin: 0 0 12px;
+  color: var(--cor-primaria);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: pre-wrap;
+}
+
+.triagem-page .campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.triagem-page .campo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.triagem-page .campo label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.triagem-page .completo {
+  grid-column: 1 / -1;
+}
+
+.triagem-page input,
+.triagem-page select,
+.triagem-page textarea {
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  border: 1px solid #dbe4ec;
+  border-radius: 9px;
+  background: #fbfdfe;
+  color: var(--cor-texto);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.triagem-page input:focus,
+.triagem-page select:focus,
+.triagem-page textarea:focus {
+  border-color: var(--cor-primaria);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.triagem-page textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.triagem-page .acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.triagem-page button,
+.triagem-page .link {
+  display: inline-flex;
+  width: auto;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.triagem-page button:hover:not(:disabled),
+.triagem-page .link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgba(15, 41, 63, 0.12);
+}
+
+.triagem-page button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.triagem-page .verde {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+.triagem-page .verde:hover:not(:disabled),
+.triagem-page .link.verde:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.triagem-page .laranja {
+  background: #ea580c;
+  color: #fff;
+}
+
+.triagem-page .laranja:hover:not(:disabled) {
+  background: #c2410c;
+}
+
+.triagem-page .cinza {
+  border: 1px solid #dbe4ec;
+  background: #eef2f6;
+  color: #475569;
+}
+
+.triagem-page .cinza:hover {
+  background: #e2e8f0;
+}
+
+.triagem-page .tabela-wrap {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.triagem-page table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.triagem-page th,
+.triagem-page td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf2f5;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.triagem-page th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.triagem-page tbody tr {
+  transition: background 0.15s ease;
+}
+
+.triagem-page tbody tr:hover {
+  background: #f8fbfb;
+}
+
+.triagem-page tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.triagem-page td .acoes {
+  min-width: 190px;
+}
+
+.triagem-page .vazio {
+  height: 120px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.triagem-page #painel-chamada-tv {
+  border-left: 5px solid #ea580c;
+}
+
+.triagem-page #painel-chamada-tv[hidden] {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .triagem-page {
+    padding: 12px 10px 32px;
+  }
+
+  .triagem-page header {
+    grid-template-columns: auto 1fr;
+  }
+
+  .triagem-page header img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .triagem-page header .acoes {
+    grid-column: 1 / -1;
+  }
+
+  .triagem-page .painel {
+    padding: 18px 14px;
+  }
+
+  .triagem-page .campos {
+    grid-template-columns: 1fr;
+  }
+
+  .triagem-page .completo {
+    grid-column: auto;
+  }
+
+  .triagem-page button,
+  .triagem-page .link {
+    min-height: 44px;
+  }
+}
