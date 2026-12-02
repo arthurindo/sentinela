@@ -62,31 +62,45 @@ app.post("/login", (req, res) => {
 // ATENDIMENTO
 app.post("/atendimento", (req, res) => {
   const db = readDB();
+  const nome = String(req.body.nome || "").trim();
+
+  if (!nome) {
+    return res.status(400).json({ erro: "Informe o nome do paciente." });
+  }
 
   const paciente = {
     id: Date.now(),
-    nome: req.body.nome,
-    cpf: req.body.cpf,
-    tipo: req.body.tipo,
+    nome,
+    cpf: String(req.body.cpf || "").trim(),
+    tipo: String(req.body.tipo || "").trim(),
     status: "triagem",
-    createdAt: new Date()
+    createdAt: new Date().toISOString()
   };
 
   db.pacientes.push(paciente);
   writeDB(db);
 
-  res.json(paciente);
+  res.status(201).json(paciente);
+});
+
+app.get("/pacientes", (req, res) => {
+  res.json(readDB().pacientes);
 });
 
 // TRIAGEM
 app.post("/triagem", (req, res) => {
   const db = readDB();
+  const nome = String(req.body.nome || "").trim();
+  const temperatura = req.body.temperatura ?? req.body.temp ?? "";
+  let risco = req.body.risco || req.body.resultado;
 
-  let risco = req.body.risco;
+  if (!nome) {
+    return res.status(400).json({ erro: "Informe o nome do paciente." });
+  }
 
-  if (req.body.temperatura >= 39) {
+  if (Number(temperatura) >= 39) {
     risco = "vermelho";
-  } else if (req.body.temperatura >= 38) {
+  } else if (Number(temperatura) >= 38) {
     risco = "amarelo";
   } else if (!risco) {
     risco = "verde";
@@ -94,26 +108,84 @@ app.post("/triagem", (req, res) => {
 
   const triagem = {
     id: Date.now(),
-    nome: req.body.nome,
-    sintoma: req.body.sintoma,
-    temperatura: req.body.temperatura,
+    pacienteId: req.body.pacienteId || null,
+    nome,
+    sintomas: req.body.sintomas || req.body.sintoma || "",
+    temperatura,
     alergia: req.body.alergia,
     observacao: req.body.observacao,
     risco,
     status: "aguardando_medico",
-    createdAt: new Date()
+    createdAt: new Date().toISOString()
   };
 
   db.triagens.push(triagem);
+
+  if (triagem.pacienteId) {
+    const paciente = db.pacientes.find(
+      p => String(p.id) === String(triagem.pacienteId)
+    );
+    if (paciente) {
+      paciente.status = "aguardando_medico";
+    }
+  }
+
   writeDB(db);
 
-  res.json(triagem);
+  res.status(201).json({
+    mensagem: "Triagem registrada com sucesso.",
+    triagem
+  });
 });
 
 // LISTAR TRIAGENS
 app.get("/triagens", (req, res) => {
   const db = readDB();
   res.json(db.triagens);
+});
+
+// CHAMAR PACIENTE NA TV
+app.post("/tv/chamar", (req, res) => {
+  const paciente = String(req.body.paciente || "").trim();
+
+  if (!paciente) {
+    return res.status(400).json({ erro: "Informe o nome do paciente." });
+  }
+
+  const db = readDB();
+  if (!db.tv || typeof db.tv !== "object") {
+    db.tv = { chamada: null, historico: [] };
+  }
+  if (!Array.isArray(db.tv.historico)) {
+    db.tv.historico = [];
+  }
+
+  const chamada = {
+    id: Date.now(),
+    paciente,
+    localTipo: String(req.body.localTipo || "CONSULTÓRIO").trim(),
+    localNumero: String(req.body.localNumero || "01").trim(),
+    data: new Date().toISOString()
+  };
+
+  db.tv.chamada = chamada;
+  db.tv.historico.unshift(chamada);
+  db.tv.historico = db.tv.historico.slice(0, 20);
+  writeDB(db);
+
+  res.status(201).json({
+    sucesso: true,
+    mensagem: "Paciente chamado na TV com sucesso!",
+    chamada
+  });
+});
+
+app.get("/tv/chamada", (req, res) => {
+  const tv = readDB().tv || {};
+  res.json({
+    chamada: tv.chamada || null,
+    historico: Array.isArray(tv.historico) ? tv.historico : []
+  });
 });
 
 // IMPLEMENTADO: rota com lista fixa de medicações

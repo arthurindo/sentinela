@@ -32,17 +32,35 @@
 </main>
 
 <script>
-function cadastrar(){
- fetch("http://localhost:3000/atendimento",{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body: JSON.stringify({
-    nome: nome.value,
-    cpf: cpf.value,
-    tipo: tipo.value
-  })
- });
- alert("Paciente enviado para triagem");
+async function cadastrar(){
+ const dados = {
+  nome: document.getElementById("nome").value.trim(),
+  cpf: document.getElementById("cpf").value.trim(),
+  tipo: document.getElementById("tipo").value
+ };
+
+ if (!dados.nome) {
+  alert("Informe o nome do paciente.");
+  return;
+ }
+
+ try {
+  const resposta = await fetch("/atendimento",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body: JSON.stringify(dados)
+  });
+  const retorno = await resposta.json();
+  if (!resposta.ok) {
+   throw new Error(retorno.erro || "Não foi possível cadastrar o paciente.");
+  }
+
+  alert("Paciente enviado para triagem");
+  document.getElementById("nome").value = "";
+  document.getElementById("cpf").value = "";
+ } catch (erro) {
+  alert("Erro ao cadastrar paciente: " + erro.message);
+ }
 }
 </script>
 </body>
