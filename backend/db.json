@@ -23,8 +23,7 @@
     {
       "usuario": "almoxarifado",
       "senha": "123",
-      "tipo":"almoxarifado"
-      
+      "tipo": "almoxarifado"
     },
     {
       "id": 1793803828005,
@@ -617,5 +616,152 @@
         "data": "2026-10-22T13:50:15.544Z"
       }
     ]
-  }
+  },
+  "estoque": [
+    {
+      "id": 1796210892900,
+      "nome": "paracetamol",
+      "quantidade": 70,
+      "unidade": "comprimidos",
+      "categoria": "Analgesico/Antipirético"
+    }
+  ],
+  "historicoEntradas": [
+    {
+      "id": 1796210914935,
+      "medicamentoId": 1796210892900,
+      "nome": "paracetamol",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:28:34.935Z"
+    },
+    {
+      "id": 1796210914024,
+      "medicamentoId": 1796210892900,
+      "nome": "paracetamol",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:28:34.024Z"
+    },
+    {
+      "id": 1796210913553,
+      "medicamentoId": 1796210892900,
+      "nome": "paracetamol",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:28:33.553Z"
+    },
+    {
+      "id": 1796210912880,
+      "medicamentoId": 1796210892900,
+      "nome": "paracetamol",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:28:32.880Z"
+    },
+    {
+      "id": 1796210899507,
+      "medicamentoId": 1796210892900,
+      "nome": "paracetamol",
+      "quantidade": 20,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:28:19.507Z"
+    },
+    {
+      "id": 1796210892900,
+      "medicamentoId": 1796210892900,
+      "nome": "paracetamol",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:28:12.900Z"
+    },
+    {
+      "id": 1796210860308,
+      "medicamentoId": 1796210669426,
+      "nome": "paracepanol",
+      "quantidade": -1,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:27:40.308Z"
+    },
+    {
+      "id": 1796210850427,
+      "medicamentoId": 1796210669426,
+      "nome": "paracepanol",
+      "quantidade": 0,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:27:30.427Z"
+    },
+    {
+      "id": 1796210844148,
+      "medicamentoId": 1796210669426,
+      "nome": "paracepanol",
+      "quantidade": 1,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:27:24.148Z"
+    },
+    {
+      "id": 1796210830222,
+      "medicamentoId": 1796210669426,
+      "nome": "paracepanol",
+      "quantidade": 5,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:27:10.222Z"
+    },
+    {
+      "id": 1796210809490,
+      "medicamentoId": 1796210493687,
+      "nome": "diporina",
+      "quantidade": 5,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:26:49.490Z"
+    },
+    {
+      "id": 1796210717832,
+      "medicamentoId": 1796210717832,
+      "nome": "Medicamento Validacao",
+      "quantidade": 20,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:25:17.832Z"
+    },
+    {
+      "id": 1796210669426,
+      "medicamentoId": 1796210669426,
+      "nome": "paracepanol",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:24:29.426Z"
+    },
+    {
+      "id": 1796210572419,
+      "medicamentoId": 1796210424256,
+      "nome": "dipirona",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:22:52.419Z"
+    },
+    {
+      "id": 1796210493687,
+      "medicamentoId": 1796210493687,
+      "nome": "diporina",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:21:33.687Z"
+    },
+    {
+      "id": 1796210424256,
+      "medicamentoId": 1796210424256,
+      "nome": "dipirona",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:20:24.256Z"
+    },
+    {
+      "id": 1796210344250,
+      "medicamentoId": 1796210344250,
+      "nome": "Teste Copilot",
+      "quantidade": 12,
+      "observacao": "",
+      "criadoEm": "2026-12-02T11:19:04.250Z"
+    }
+  ]
 }

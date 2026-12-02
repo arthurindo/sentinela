@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: sentinela-hospital
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /medicacoes

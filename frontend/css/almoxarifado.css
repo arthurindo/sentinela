@@ -151,6 +151,23 @@ select {
 #historicoEntradas {
     display: grid;
     gap: 10px;
+    max-height: 470px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+#historicoEntradas::-webkit-scrollbar {
+    width: 8px;
+}
+
+#historicoEntradas::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: #edf2f8;
+}
+
+#historicoEntradas::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #bac7d8;
 }
 
 #historicoEntradas .card {
@@ -602,6 +619,7 @@ select.form-control {
     border: 1px solid var(--color-border);
     border-radius: 12px;
     background: #fafdff;
+    box-shadow: 0 4px 12px rgba(28, 54, 84, 0.04);
 }
 
 .hist-icon {
@@ -875,6 +893,25 @@ select.form-control {
 
     .estoque-table {
         min-width: 580px;
+    }
+
+    #historicoEntradas {
+        max-height: 420px;
+    }
+
+    .hist-item {
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .hist-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .hist-qty-pos {
+        grid-column: 2;
+        justify-self: start;
     }
 
     .modal-box {

@@ -27,7 +27,10 @@
 // IMPLEMENTADO: busca as consultas salvas e mostra as medicações
 function carregarMedicacoesPrescritas() {
   fetch("/medicacoes")
-    .then(r => r.json())
+    .then(r => {
+      if (!r.ok) throw new Error("Erro ao carregar medicações");
+      return r.json();
+    })
     .then(data => {
       const div = document.getElementById("listaMedicacoes");
 
@@ -60,6 +63,10 @@ function carregarMedicacoesPrescritas() {
           </div>
         `;
       });
+    })
+    .catch(() => {
+      document.getElementById("listaMedicacoes").innerHTML =
+        "<p>Não foi possível carregar as medicações.</p>";
     });
 }
 

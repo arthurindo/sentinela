@@ -148,8 +148,8 @@
                 <!-- Historico De Entrada -->
                  <div class="card" style="margin-top: 20px;">
                     <div class="card-header">
-                        <h2>Últimas Entradas Resgistradas</h2>
-                        <button class="btn-sm btn-secondary" onclick="carregaarHistoricoEntradas()">🪧</button>
+                        <h2>Últimas Entradas Registradas</h2>
+                        <button class="btn-sm btn-secondary" onclick="carregarHistorico()" title="Atualizar histórico">↻</button>
                     </div>
                     <div class="card-body" id="historicoEntradas">
                         <div class="empty-state">
@@ -297,10 +297,10 @@ function carregarEstoque() {
 
     function atualizarStats(data) {
         document.getElementById("statItens").textContent = data.length;
-        document.getElementById("stat0k").textContent
-        = data.filter(m => m.quantidade > 10). length;
-
-        document.getElementById("startBaixo").textContent = data.filter(m => m.quantidade > 0 && m.quantidade <= 0).length;
+        document.getElementById("statOk").textContent =
+            data.filter(m => m.quantidade > 10).length;
+        document.getElementById("statBaixo").textContent =
+            data.filter(m => m.quantidade > 0 && m.quantidade <= 10).length;
         document.getElementById("statZerado").textContent = data.filter(m => m.quantidade === 0).length;
     }
 
@@ -328,16 +328,16 @@ function carregarEstoque() {
 
         // FILTROS
         function renderizarFiltros(data) {
-            const cats = [...new Set(data, map(m => m.categoria).filter(Boolean))];
+            const cats = [...new Set(data.map(m => m.categoria).filter(Boolean))];
             const el = document.getElementById("filterChips");
-            el.innerHTML = `<span class="chip ${filtroAtivo === 'todos' ? 'active' : ''}" onclick="setFiltro('todos', 'this')> Todos >/span>`;
+            el.innerHTML = `<span class="chip ${filtroAtivo === "todos" ? "active" : ""}" onclick="setFiltro('todos', this)">Todos</span>`;
             cats.forEach(c => {
-                el.innerHTML += `<span class="chip ${filtroAtivo === c ? 'active' : ''}" onclick="setFiltro('${c}',
-                        this)">${c}</span>`;
+                const categoriaEscapada = c.replace(/'/g, "\\'");
+                el.innerHTML += `<span class="chip ${filtroAtivo === c ? "active" : ""}" onclick="setFiltro('${categoriaEscapada}', this)">${c}</span>`;
             });
         }
 
-        function setFiltros(cat, el) {
+        function setFiltro(cat, el) {
             filtroAtivo = cat;
             document.querySelectorAll(".chip").forEach(c =>
             c.classList.remove("active"));
@@ -346,13 +346,11 @@ function carregarEstoque() {
             }
 
         function filtrarTabela() {
-            const busca = document.getElementById
-            ("buscaMed").value.
-            toLowerCase();
+            const busca = document.getElementById("buscaMed").value.toLowerCase();
             const filtrados = estoqueGlobal.filter(m => {
                 const matchCat = filtroAtivo === "todos" || m.categoria === filtroAtivo;
-                const matchBusc = m.nome.toLowerCase().includes(busca) || (m.categoria || "")
-                .toLowerCase().includes(busca);
+                const matchBusc = String(m.nome || "").toLowerCase().includes(busca) ||
+                    String(m.categoria || "").toLowerCase().includes(busca);
                 return matchCat && matchBusc;
                 });
                 renderizarTabela(filtrados);
@@ -374,14 +372,13 @@ function carregarEstoque() {
             }
 
             function renderizarTabela(data) {
-                const body = document.getElementById("tabelaEstoque");
+                const body = document.getElementById("tableEstoque");
                 if (!data || data.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="5"><div
-                        class="empty-state"><div class="empty-icon">
-                            </div><p>Nehum item encontrado.</p></div></td></tr>`;
+                    body.innerHTML = `<tr><td colspan="5"><div
+                        class="empty-state"><div class="empty-icon">📦</div><p>Nenhum medicamento encontrado.</p></div></td></tr>`;
                             return;
                         }
-                        tbody.innerHTML = data.map(m => `
+                        body.innerHTML = data.map(m => `
                         <tr>
                             <td>
                               <div class="med-name">${m.nome}</div>
@@ -417,7 +414,7 @@ function carregarEstoque() {
 
 
                                     function darEntrada() {
-                                        const name = document.getElementById("emNome").value.trim();
+                                        const nome = document.getElementById("emNome").value.trim();
                                         const qtd = parseInt(document.getElementById("emQtd").value);
                                         const unidade = document.getElementById("emUnidade").value;
                                         const categoria =  document.getElementById("emCategoria").value;
@@ -425,8 +422,12 @@ function carregarEstoque() {
                                         if(!nome) {
                                             showToast("⚠️ Digite o nome do medicamento." ,
                                                 "warning");
-                                                return
-                                            
+                                                return;
+                                        }
+
+                                        if (!Number.isFinite(qtd) || qtd < 1) {
+                                            showToast("⚠️ Digite uma quantidade válida.", "warning");
+                                            return;
                                         }
 
                                         fetch("/estoque", {
@@ -445,10 +446,10 @@ function carregarEstoque() {
                                             .then(r => r.json())
                                             .then(data => {
                                                 if(data.erro){
-                                                    showToast("❌" + data.mensagem,"error")
+                                                    showToast("❌ " + data.erro,"error")
                                                     return
                                                 }
-                                                showToast("✅" + data.mensagem, "success")
+                                                showToast("✅ Medicamento registrado com sucesso.", "success")
                                                 document.getElementById("emNome").value = "";
                                                 document.getElementById("emQtd").value = "10";
 
@@ -456,9 +457,9 @@ function carregarEstoque() {
                                                 //Registra no historico local
                                                 historicoEntradas.unshift({
                                                     tipo: "entrada",
-                                                    nome:data.medicamento.nome,
+                                                    nome:data.nome,
                                                     qtd,
-                                                    unidade: data.medicamento.unidade,
+                                                    unidade: data.unidade,
                                                     hora: new Date().toLocaleTimeString
                                                     ("pt-BR", {hour: "2-digit", minute:"2-digit"}),
                                                     responsavel:usuario.nome ||
@@ -517,17 +518,17 @@ function carregarEstoque() {
                                         })
                                             .then(r => r.json())
                                             .then(data => {
-                                                showToast(`✅ + ${qtd} ${data.medicamento.unidade}
-                                                adicionados! Novo total: ${data.medicamento.quantidade}`,
-                                             "sucess")
+                                                showToast(`✅ + ${qtd} ${data.unidade}
+                                                adicionados! Novo total: ${data.quantidade}`,
+                                             "success")
                                              document.getElementById("reporQtd").value = "10" ;
                                              document.getElementById("reporObs").value = ""
 
                                              historicoEntradas.unshift({
                                                 tipo: "reposicao" , 
-                                                nome: data.medicamento.nome,
+                                                nome: data.nome,
                                                 qtd,
-                                                unidade:data.medicamento.unidade,
+                                                unidade:data.unidade,
                                                 hora: new Date().toLocaleDateString("pt-BR", 
                                                     {hour: "2-digit", minute:"2-digit"})
                                                 })
@@ -562,7 +563,7 @@ function carregarEstoque() {
                                             );return;
                                         }
                                         fetch(`/estoque/${editandoId}`, {
-                                            method:"PACTH",
+                                            method:"PATCH",
                                             headers: {"Content-Type" : "application/json"},
                                             body: JSON.stringify({ quantidade:qtd})
                                         })
@@ -571,9 +572,9 @@ function carregarEstoque() {
                                                 const acao = qtd > 0 ? `+${qtd}`
                                                 : `${qtd}`
                                                 showToast(`✅ ${acao}
-                                                ${data.medicamento.unidade}.
+                                                ${data.unidade}.
                                                 Novo total:
-                                                ${data.medicamento.quantidade}`, "success")
+                                                ${data.quantidade}`, "success")
                                                 fecharModal()
                                                 carregarEstoque()
                                             })
@@ -584,7 +585,7 @@ function carregarEstoque() {
                                     //REMOVER MEDICAMENTO
                                     //_______________________
 
-                                    function removerMedicamento(){
+                                    function removerMedicamento(id, nome){
                                         if(!confirm(`Tem certeza que deseja REMOVER "${nome}"
                                         do estoque ?\nEsta ação não pode ser desfeita.`))return
 
@@ -607,7 +608,7 @@ function carregarEstoque() {
                                         renderizarHistorico()
                                     }
                                     function renderizarHistorico() {
-                                        const div = document.getElementById("historicoEntradas")
+                                        const div = document.getElementById("historicoEntradas");
                                         if(historicoEntradas.length === 0){
                                             div.innerHTML = `<div class="empty-state"><div
                                                 class="empty-icon">📝</div><p>Nenhuma entrada 
@@ -615,21 +616,20 @@ function carregarEstoque() {
                                                     return;
                                         }
                                         div.innerHTML = historicoEntradas.slice(0,15).map(h => `
-                                        <div class = "hist-item">
+                                        <div class="hist-item">
                                             <div class="hist-icon ${h.tipo === 'reposicao' ? 'entrada' :'entrada'}">
                                                 ${h.tipo ==="reposicao" ? "📦" : "📤"}
-                                                <div>
-                                                 <div class= "hist-info">
-                                                    <div class ="hist-med">${h.nome}</div>
-                                                    <div class ="hist-sub">🕐 ${h.hora}  •
-                                                        👤 ${h.responsavel}
-                                                        • ${h.tipo === "reposicao" ? "Reposição" :
-                                                         "Novo cadastro"} )</div>
-                                                        </div>
-                                                        <div class="hist-qty-pos">${h.qtd} 
-                                                        ${h.unidade}</div>
-                                                        </div>
-                                                        `).join("");
+                                            </div>
+                                            <div class="hist-info">
+                                                <div class="hist-med">${h.nome}</div>
+                                                <div class="hist-sub">🕐 ${h.hora || "--:--"}
+                                                    • 👤 ${h.responsavel || "Almoxarifado"}
+                                                    • ${h.tipo === "reposicao" ? "Reposição" : "Novo cadastro"}
+                                                </div>
+                                            </div>
+                                            <div class="hist-qty-pos">+${h.qtd} ${h.unidade || ""}</div>
+                                        </div>
+                                        `).join("");
                                     }
 
                                     //-----------------------------
