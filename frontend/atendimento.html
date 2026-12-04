@@ -26,9 +26,10 @@
 </select>
 
 <label for="foto">Documento ou foto</label>
-<input type="file" id="foto">
+<input type="file" id="foto" accept="image/*,.pdf,.doc,.docx">
+<p id="arquivo-selecionado" role="status" aria-live="polite"></p>
 
-<button onclick="cadastrar()">Cadastrar paciente</button>
+<button id="btn-cadastrar" onclick="cadastrar()">Cadastrar paciente</button>
 </main>
 
 <script>
@@ -38,17 +39,29 @@ async function cadastrar(){
   cpf: document.getElementById("cpf").value.trim(),
   tipo: document.getElementById("tipo").value
  };
+ const arquivo = document.getElementById("foto").files[0];
+ const botao = document.getElementById("btn-cadastrar");
 
  if (!dados.nome) {
   alert("Informe o nome do paciente.");
   return;
  }
 
+ if (arquivo && arquivo.size > 5 * 1024 * 1024) {
+  alert("O arquivo deve ter no máximo 5 MB.");
+  return;
+ }
+
  try {
+  botao.disabled = true;
+  const documento = arquivo ? {
+   nome: arquivo.name,
+   conteudo: await lerArquivo(arquivo)
+  } : null;
   const resposta = await fetch("/atendimento",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body: JSON.stringify(dados)
+   body: JSON.stringify({ ...dados, documento })
   });
   const retorno = await resposta.json();
   if (!resposta.ok) {
@@ -58,10 +71,29 @@ async function cadastrar(){
   alert("Paciente enviado para triagem");
   document.getElementById("nome").value = "";
   document.getElementById("cpf").value = "";
+  document.getElementById("foto").value = "";
+  document.getElementById("arquivo-selecionado").textContent = "";
  } catch (erro) {
   alert("Erro ao cadastrar paciente: " + erro.message);
+ } finally {
+  botao.disabled = false;
  }
 }
+
+function lerArquivo(arquivo) {
+ return new Promise((resolve, reject) => {
+  const leitor = new FileReader();
+  leitor.onload = () => resolve(leitor.result);
+  leitor.onerror = () => reject(new Error("Não foi possível ler o arquivo."));
+  leitor.readAsDataURL(arquivo);
+ });
+}
+
+document.getElementById("foto").addEventListener("change", event => {
+ const arquivo = event.target.files[0];
+ document.getElementById("arquivo-selecionado").textContent =
+  arquivo ? "Arquivo selecionado: " + arquivo.name : "";
+});
 </script>
 </body>
 </html>

@@ -552,13 +552,27 @@
   "medicacoes": [],
   "tv": {
     "chamada": {
-      "id": 1794571568796,
-      "paciente": "kinder ovo",
+      "id": 1796393399567,
+      "paciente": "Emily",
       "localTipo": "CONSULTÓRIO",
       "localNumero": "01",
-      "data": "2026-11-13T12:06:08.796Z"
+      "data": "2026-12-04T14:09:59.567Z"
     },
     "historico": [
+      {
+        "id": 1796393399567,
+        "paciente": "Emily",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "01",
+        "data": "2026-12-04T14:09:59.567Z"
+      },
+      {
+        "id": 1796392989342,
+        "paciente": "arthur",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "01",
+        "data": "2026-12-04T14:03:09.342Z"
+      },
       {
         "id": 1794571568796,
         "paciente": "kinder ovo",
@@ -624,9 +638,40 @@
       "quantidade": 70,
       "unidade": "comprimidos",
       "categoria": "Analgesico/Antipirético"
+    },
+    {
+      "id": 1796392321148,
+      "nome": "dipirona",
+      "quantidade": 30,
+      "unidade": "comprimidos",
+      "categoria": "Analgesico/Antipirético"
     }
   ],
   "historicoEntradas": [
+    {
+      "id": 1796392336018,
+      "medicamentoId": 1796392321148,
+      "nome": "dipirona",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-04T13:52:16.018Z"
+    },
+    {
+      "id": 1796392335499,
+      "medicamentoId": 1796392321148,
+      "nome": "dipirona",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-04T13:52:15.499Z"
+    },
+    {
+      "id": 1796392321148,
+      "medicamentoId": 1796392321148,
+      "nome": "dipirona",
+      "quantidade": 10,
+      "observacao": "",
+      "criadoEm": "2026-12-04T13:52:01.148Z"
+    },
     {
       "id": 1796210914935,
       "medicamentoId": 1796210892900,

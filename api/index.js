@@ -4,8 +4,9 @@ const path = require("path");
 const cors = require("cors");
 
 const app = express();
+const MAX_DOCUMENTO_BYTES = 5 * 1024 * 1024;
 
-app.use(express.json());
+app.use(express.json({ limit: "8mb" }));
 app.use(cors());
 
 app.use(express.static(path.join(__dirname, "../frontend")));
@@ -68,6 +69,27 @@ app.post("/atendimento", (req, res) => {
     return res.status(400).json({ erro: "Informe o nome do paciente." });
   }
 
+  let documento;
+  if (req.body.documento) {
+    const nomeArquivo = String(req.body.documento.nome || "").trim();
+    const conteudo = String(req.body.documento.conteudo || "");
+    const arquivoCodificado = /^data:([^;,]+);base64,([A-Za-z0-9+/]*={0,2})$/.exec(conteudo);
+
+    if (!nomeArquivo || !arquivoCodificado) {
+      return res.status(400).json({ erro: "Documento ou foto inválido." });
+    }
+
+    if (Buffer.from(arquivoCodificado[2], "base64").length > MAX_DOCUMENTO_BYTES) {
+      return res.status(413).json({ erro: "O arquivo deve ter no máximo 5 MB." });
+    }
+
+    documento = {
+      nome: nomeArquivo,
+      tipo: arquivoCodificado[1],
+      conteudo
+    };
+  }
+
   const paciente = {
     id: Date.now(),
     nome,
@@ -76,6 +98,10 @@ app.post("/atendimento", (req, res) => {
     status: "triagem",
     createdAt: new Date().toISOString()
   };
+
+  if (documento) {
+    paciente.documento = documento;
+  }
 
   db.pacientes.push(paciente);
   writeDB(db);

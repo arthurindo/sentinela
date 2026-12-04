@@ -63,10 +63,10 @@
   </div>
   <!--Campo criado para informar o consutorio e chamar o paciente na TV-->
     <div class="consutorio-input">
-      <label>Meu consutorio</label>
+      <label for="consutorio-num">Meu consultório</label>
       <input type="text" id="consutorio-num" value="01">
       <span style="color: #666; font-size: 13px;">Este numero 
-        sera exibido na TV ao chamar o paciente
+        será exibido na TV ao chamar o paciente
       </span>
     </div>
 
@@ -79,6 +79,10 @@
     <h3>Consulta</h3>
 
     <input id="paciente" placeholder="Paciente" readonly>
+    <button class="btn-tv" id="btn-chamar-tv" type="button" onclick="chamarNaTV()" disabled>
+      📢 Chamar paciente na TV
+    </button>
+    <p id="mensagem-tv" role="status" aria-live="polite"></p>
 
     <input id="diagnostico" placeholder="Diagnóstico">
 
@@ -122,6 +126,7 @@
   <script>
 
   let triagensCarregadas = [];
+  let pacienteSelecionado = null;
 
   function carregar() {
     fetch("/triagens")
@@ -162,12 +167,59 @@
 
   function selecionar(index) {
     const t = triagensCarregadas[index];
+    pacienteSelecionado = t;
 
     document.getElementById("paciente").value = t.nome;
     document.getElementById("obs").value = t.observacao || "";
+    document.getElementById("btn-chamar-tv").disabled = !t.nome;
+    document.getElementById("mensagem-tv").textContent = "";
 
     if (t.alergia && t.alergia !== "Nenhuma") {
       alert("⚠️ Paciente possui alergia: " + t.alergia);
+    }
+  }
+
+  async function chamarNaTV() {
+    const paciente = pacienteSelecionado && pacienteSelecionado.nome;
+    const localNumero = document.getElementById("consutorio-num").value.trim();
+    const botao = document.getElementById("btn-chamar-tv");
+    const mensagem = document.getElementById("mensagem-tv");
+
+    if (!paciente) {
+      mensagem.textContent = "Selecione um paciente clicando em Atender.";
+      return;
+    }
+
+    if (!localNumero) {
+      mensagem.textContent = "Informe o número do consultório.";
+      return;
+    }
+
+    botao.disabled = true;
+    mensagem.textContent = "Enviando chamada...";
+
+    try {
+      const resposta = await fetch("/tv/chamar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paciente,
+          localTipo: "CONSULTÓRIO",
+          localNumero
+        })
+      });
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(dados.erro || "Não foi possível chamar o paciente.");
+      }
+
+      mensagem.textContent = dados.mensagem || "Paciente chamado na TV.";
+    } catch (erro) {
+      console.error("Erro ao chamar paciente na TV:", erro);
+      mensagem.textContent = "Erro ao chamar na TV: " + erro.message;
+    } finally {
+      botao.disabled = false;
     }
   }
 
@@ -180,13 +232,25 @@
             return response.json();
         })
         .then(data => {
+            if (!Array.isArray(data)) {
+                throw new Error("A resposta de medicações não é uma lista.");
+            }
+
+            const medicacoes = data.filter(
+                med => typeof med === "string" && med.trim()
+            );
+
+            if (medicacoes.length === 0) {
+                return;
+            }
+
             const select = document.getElementById("medicacao");
 
             select.innerHTML = `
                 <option value="">Selecione a medicação</option>
             `;
 
-            data.forEach(med => {
+            medicacoes.forEach(med => {
                 const option = document.createElement("option");
                 option.value = med;
                 option.textContent = med;

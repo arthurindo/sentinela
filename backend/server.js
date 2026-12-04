@@ -7,6 +7,18 @@ const cors = require("cors");
 const app = express();
 const PORT = 3000;
 const DB_FILE = path.join(__dirname, "db.json");
+const MEDICACOES_PADRAO = [
+  "Dipirona",
+  "Paracetamol",
+  "Ibuprofeno",
+  "Amoxicilina",
+  "Azitromicina",
+  "Loratadina",
+  "Omeprazol",
+  "Buscopan",
+  "Dramin",
+  "Soro fisiológico"
+];
 
 app.use(cors());
 app.use(express.json());
@@ -436,7 +448,10 @@ app.delete("/estoque/:id", (req, res) => {
 
 app.get("/lista-medicacoes", (req, res) => {
   const db = readDB();
-  res.json(db.medicacoes);
+  const medicacoes = db.medicacoes.filter(
+    medicacao => typeof medicacao === "string" && medicacao.trim()
+  );
+  res.json(medicacoes.length ? medicacoes : MEDICACOES_PADRAO);
 });
 
 // INICIAR SERVIDOR
@@ -444,24 +459,6 @@ app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
 
-
-//LISTA DE MEDICAÇÕES FIXA
-app.get("/lista-medicacoes", (req, res) => {
-    const db = readDB();
-
-    res.json(db.medicacoes || [
-        "Dipirona",
-        "Paracetamol",
-        "Ibuprofeno",
-        "Amoxicilina",
-        "Azitromicina",
-        "Loratadina",
-        "Omeprazol",
-        "Buscopan",
-        "Dramin",
-        "Soro fisiológico"
-    ]);
-});
 
 app.get("/medicacoes", (req, res) => {
   const db = readDB();
